@@ -1,5 +1,6 @@
 from sys import stdin
 from collections import Counter
+from itertools import pairwise
 
 seq = 'roygbv'
 seq2 = 'rvbgyo'
@@ -28,6 +29,31 @@ def getOrder(o):
         o2 += c * nums[c]
     return o2
 
-o = stdin.readline().strip()
-newO = getOrder(o)
-print(getDist(newO))
+def orig():
+    o = stdin.readline().strip()
+    newO = getOrder(o)
+    print(getDist(newO))
+
+def simpler():
+    c = Counter(input())
+    n = ''.join(x * c[x] for x in 'rvbgyo')
+    s = [0, *map('roygbv'.index, n)]
+    print(sum((i - p - 1) % 6 + 1 for p, i in pairwise(s)))
+
+def unreadable():
+    c = Counter(input())
+    print(sum((i - p - 1) % 6 + 1 for p, i in pairwise([0, *map('roygbv'.index, ''.join(x * c[x] for x in 'rvbgyo'))])))
+
+def fast():
+    s = [0, *map('roygbv'.index, sorted(input(), key='rvbgyo'.index))]
+    print(sum((i - p - 1) % 6 + 1 for p, i in pairwise(s)))
+
+def mathy():
+    s = input()
+    print(6 * len(s) - max(map('rvbgyo'.index, s)))
+
+if __name__ == "__main__":
+    #orig()
+    #simpler()
+    #unreadable
+    fast()
