@@ -1,8 +1,6 @@
 from sys import stdin
-from collections import defaultdict
-import math
+from collections import Counter
+from math import prod
 
-d = defaultdict(int)
-for line in stdin.readlines():
-    d[int(line)] += 1
-print(math.prod([k for k, _ in sorted(d.items(), key=lambda x: x[1], reverse=True)[:3]]))
+counts = Counter(map(int, stdin.read().split()))
+print(prod([k for k, _ in counts.most_common(3)]))
