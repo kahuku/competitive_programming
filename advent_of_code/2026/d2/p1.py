@@ -1,5 +1,3 @@
-from itertools import pairwise
-
 def orig():
     seq = 'roygbv'
     l = len(seq)
@@ -46,6 +44,7 @@ def modul():
     print(n)
 
 def pairs():
+    from itertools import pairwise
     s = [0, *map('roygbv'.index, input)]
     print(sum((i - p - 1) % 6 + 1 for p, i in pairwise(s)))
 
